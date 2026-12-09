@@ -1,6 +1,6 @@
 # Mémoire technique · S10 Assistant FAQ du campus
 
-5 à 10 pages. Les figures produites par les notebooks (matrices, courbes, tableaux) vont dans `docs/figures/`.
+5 à 10 pages. Les figures produites par les scripts (matrices, courbes, tableaux) vont dans `docs/figures/`.
 
 1. Introduction et contexte
 2. Constitution du dataset (documents, rédaction des questions, questions sans réponse)
