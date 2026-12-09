@@ -3,6 +3,7 @@
 # dependencies = [
 #     "accelerate",
 #     "datasets",
+#     "huggingface_hub",
 #     "protobuf",
 #     "sentencepiece",
 #     "torch",
@@ -20,11 +21,18 @@ import os
 # Fine-tuning extractif (début / fin de la réponse dans le passage). Les questions sans réponse pointent sur le token [CLS].
 
 # Config du groupe : lue dans projet.env (passée par job.ps1 / local.ps1)
-HF_ORG = os.environ.get("HF_ORG", "datalab-comp-ynov")   # défini dans projet.env
+HF_ORG = os.environ.get("HF_ORG", "ynov")   # défini dans projet.env
 GROUPE = os.environ.get("GROUPE", "groupeA")       # défini dans projet.env
-MODEL_ID = f"{HF_ORG}/s10-faq-campus-{GROUPE}"
-DATASET_ID = f"{HF_ORG}/s10-faq-campus-dataset-{GROUPE}"
+MODEL_ID = f"{HF_ORG}/datalab-s10-faq-campus-{GROUPE}"
+DATASET_ID = f"{HF_ORG}/datalab-s10-faq-campus-dataset-{GROUPE}"
 CHECKPOINT = "etalab-ia/camembert-base-squadFR-fquad-piaf"
+
+# Création des repos dans le resource group Ynov du labo (sinon le Hub refuse l'écriture)
+from huggingface_hub import create_repo
+RESOURCE_GROUP_ID = os.environ.get("RESOURCE_GROUP_ID") or None
+def creer_repo(repo_id, repo_type="model"):
+    create_repo(repo_id, repo_type=repo_type, exist_ok=True, resource_group_id=RESOURCE_GROUP_ID)
+creer_repo(MODEL_ID)
 
 from datasets import load_dataset
 ds = load_dataset(DATASET_ID)

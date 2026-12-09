@@ -2,8 +2,8 @@ import gradio as gr
 from datasets import load_dataset
 from transformers import pipeline
 
-MODEL_ID = "datalab-comp-ynov/s10-faq-campus-groupeA"            # à adapter
-DATASET_ID = "datalab-comp-ynov/s10-faq-campus-dataset-groupeA"  # à adapter
+MODEL_ID = "ynov/datalab-s10-faq-campus-groupeA"            # à adapter
+DATASET_ID = "ynov/datalab-s10-faq-campus-dataset-groupeA"  # à adapter
 SEUIL = 0.2  # seuil choisi dans 03_evaluation
 
 qa = pipeline("question-answering", model=MODEL_ID)
